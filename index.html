@@ -1,42 +1,76 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>التعلم حياة</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      background: #f0f8ff;
-      margin: 0;
-      padding: 25px;
-    }
-    h1 { color: #1769aa; }
-    p { color: #444; font-size: 20px; }
-    button {
-      display: block;
-      width: 90%;
-      max-width: 350px;
-      margin: 15px auto;
-      padding: 18px;
-      border: none;
-      border-radius: 15px;
-      background: #2196f3;
-      color: white;
-      font-size: 21px;
-      cursor: pointer;
-    }
-    button:hover { background: #1475c9; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التعلم حياة</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f0f8ff;
+  padding: 20px;
+}
+h1 { color: #1769aa; }
+button {
+  padding: 16px;
+  margin: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #2196f3;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+.letters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+.letters button {
+  background: #ff9800;
+  font-size: 28px;
+  margin: 0;
+}
+#lesson { margin-top: 25px; }
+#result { font-size: 25px; color: #1769aa; }
+</style>
 </head>
 <body>
-  <h1>🌟 التعلم حياة 🌟</h1>
-  <p>نتعلم معًا بطريقة ممتعة!</p>
 
-  <button onclick="alert('قريبًا سنتعلم الحروف!')">🔤 تعلم الحروف</button>
-  <button onclick="alert('قريبًا سنتعلم الكلمات!')">📚 تعلم الكلمات</button>
-  <button onclick="alert('قريبًا سنتعلم القراءة والكتابة!')">✏️ القراءة والكتابة</button>
-  <button onclick="alert('قريبًا سنختبر معلوماتك!')">⭐ اختبر نفسك</button>
+<h1>🌟 التعلم حياة 🌟</h1>
+<p>نتعلم معًا بطريقة ممتعة!</p>
+
+<button onclick="showLetters()">🔤 تعلم الحروف</button>
+<button onclick="alert('قريبًا سنتعلم الكلمات!')">📚 تعلم الكلمات</button>
+<button onclick="alert('قريبًا القراءة والكتابة!')">✏️ القراءة والكتابة</button>
+<button onclick="alert('قريبًا الاختبار!')">⭐ اختبر نفسك</button>
+
+<div id="lesson"></div>
+<div id="result"></div>
+
+<script>
+function showLetters() {
+  const letters = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  let html = "<h2>حروف اللغة العربية</h2><div class='letters'>";
+
+  for (let letter of letters) {
+    html += `<button onclick="sayLetter('${letter}')">${letter}</button>`;
+  }
+
+  html += "</div>";
+  document.getElementById("lesson").innerHTML = html;
+}
+
+function sayLetter(letter) {
+  document.getElementById("result").innerText =
+    "هذا حرف " + letter;
+  let speech = new SpeechSynthesisUtterance("حرف " + letter);
+  speech.lang = "ar-SA";
+  speechSynthesis.speak(speech);
+}
+</script>
+
 </body>
 </html>
