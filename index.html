@@ -70,6 +70,58 @@ function sayLetter(letter) {
   speech.lang = "ar-SA";
   speechSynthesis.speak(speech);
 }
+function showDictionary() {
+  const words = {
+    "أسد": "حيوان مفترس يُسمّى ملك الغابة.",
+    "قمر": "جرم سماوي نراه في السماء ليلًا.",
+    "شمس": "النجم الذي يضيء الأرض ويدفئها.",
+    "كتاب": "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
+    "مدرسة": "مكان نتعلم فيه العلوم والمعارف.",
+    "قلم": "أداة نكتب بها.",
+    "بحر": "مساحة كبيرة من الماء المالح.",
+    "شجرة": "نبات له جذع وأغصان وأوراق.",
+    "تفاحة": "فاكهة لذيذة تنمو على الأشجار.",
+    "طبيب": "شخص يساعد المرضى ويعالجهم."
+  };
+
+  let html = `
+    <h2>📚 قاموس الكلمات</h2>
+    <input id="wordSearch" placeholder="اكتب كلمة للبحث"
+      oninput="searchWord()">
+    <div id="dictionaryResult"></div>
+  `;
+
+  document.getElementById("lesson").innerHTML = html;
+  searchWord();
+}
+
+function searchWord() {
+  const words = {
+    "أسد": "حيوان مفترس يُسمّى ملك الغابة.",
+    "قمر": "جرم سماوي نراه في السماء ليلًا.",
+    "شمس": "النجم الذي يضيء الأرض ويدفئها.",
+    "كتاب": "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
+    "مدرسة": "مكان نتعلم فيه العلوم والمعارف.",
+    "قلم": "أداة نكتب بها.",
+    "بحر": "مساحة كبيرة من الماء المالح.",
+    "شجرة": "نبات له جذع وأغصان وأوراق.",
+    "تفاحة": "فاكهة لذيذة تنمو على الأشجار.",
+    "طبيب": "شخص يساعد المرضى ويعالجهم."
+  };
+
+  const value = document.getElementById("wordSearch").value.trim();
+  const result = document.getElementById("dictionaryResult");
+
+  if (!value) {
+    result.innerHTML = Object.keys(words).map(word =>
+      `<p><b>${word}</b>: ${words[word]}</p>`
+    ).join("");
+  } else if (words[value]) {
+    result.innerHTML = `<h3>${value}</h3><p>${words[value]}</p>`;
+  } else {
+    result.innerHTML = "لم نجد الكلمة، جرب كلمة أخرى.";
+  }
+}
 </script>
 
 </body>
