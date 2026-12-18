@@ -124,6 +124,7 @@ function searchWord() {
     result.innerHTML = Object.keys(words).map(word =>
      `<div>
 <h3>${word}</h3>
+${word === "أسد" ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_Lion.jpg" alt="صورة أسد" style="width:100%;max-width:300px;border-radius:12px;">' : ""}
 <p>المعنى: ${words[word].meaning || words[word]}</p>
 <p>الشرح: ${words[word].explanation || ""}</p>
 <p>مثال: ${words[word].example || ""}</p>
