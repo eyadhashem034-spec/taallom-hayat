@@ -70,9 +70,9 @@ function sayLetter(letter) {
   speech.lang = "ar-SA";
   speechSynthesis.speak(speech);
 }
-function showDictionary() {
+function showDictionary
   const words = {
-    "أسد": "حيوان مفترس يُسمّى ملك الغابة.",
+    "أسد": "حيوان مفترس قوي يُسمّى ملك الغابة."
     "قمر": "جرم سماوي نراه في السماء ليلًا.",
     "شمس": "النجم الذي يضيء الأرض ويدفئها.",
     "كتاب": "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
@@ -84,12 +84,35 @@ function showDictionary() {
     "طبيب": "شخص يساعد المرضى ويعالجهم."
   };
 
-  let html = `
-    <h2>📚 قاموس الكلمات</h2>
-    <input id="wordSearch" placeholder="اكتب كلمة للبحث"
-      oninput="searchWord()">
-    <div id="dictionaryResult"></div>
-  `;
+ let html = `
+<h2>📚 قاموس الكلمات</h2>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;">
+
+${Object.keys(words).map(word => `
+<div onclick="openWord('${word}')"
+style="background:#fff3cd;padding:12px;border-radius:15px;text-align:center;cursor:pointer;">
+
+<div style="font-size:65px;">
+${{
+"أسد":"🦁",
+"قمر":"🌙",
+"شمس":"☀️",
+"كتاب":"📚",
+"مدرسة":"🏫"
+}[word] || "📖"}
+</div>
+
+<b>${word}</b>
+</div>
+`).join("")}
+
+</div>
+
+<div id="wordDetails"></div>
+`;
+
+document.getElementById("lesson").innerHTML = html;
 
   document.getElementById("lesson").innerHTML = html;
   searchWord();
