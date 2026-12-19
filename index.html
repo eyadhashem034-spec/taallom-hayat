@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1769aa">
+<link rel="manifest" href="./manifest.json">
 <title>التعلم حياة</title>
 <style>
 *{box-sizing:border-box}
@@ -34,7 +35,11 @@ h2{color:#1769aa}
 .stat{display:inline-block;background:#eaf5ff;border-radius:12px;padding:10px;margin:4px}
 .option{display:block;width:100%;text-align:right;background:#e8f3fc;color:#174e7a}
 footer{text-align:center;color:#718096;padding:20px}
-@media print{header,footer,.no-print,button{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #ddd}}
+@media print{
+header,footer,.no-print,button{display:none!important}
+body{background:white}
+.panel{box-shadow:none;border:1px solid #ddd}
+}
 </style>
 </head>
 <body>
@@ -549,6 +554,14 @@ progress={stars:0,games:0,quizzes:0,best:0,learned:[]};saveProgress();showProgre
 }
 }
 });
+
+/* تسجيل Service Worker لتشغيل التطبيق وإتاحة العمل دون اتصال */
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.catch(error=>console.error("Service Worker:",error));
+});
+}
 
 home();
 </script>
