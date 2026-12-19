@@ -1,0 +1,13 @@
+{
+  "background_color": "#d9e2e1",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "التعلم حياة",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "التعلم حياة",
+  "start_url": "/https://eyadhashem034-spec.github.io/taallom-hayat/",
+  "theme_color": "rgb(96, 120, 208)",
+  "id": "taallom-hayat",
+  "description": "تطبيق تعليمي ممتع للأطفال لتعلم الحروف والكلمات والألوان والقراءة والكتابة."
+}
