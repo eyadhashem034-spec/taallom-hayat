@@ -1,25 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التعلم حياة</title>
+
 <style>
 body {
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   text-align: center;
   background: #f0f8ff;
   padding: 20px;
+  margin: 0;
 }
 h1 { color: #1769aa; }
 button {
-  padding: 16px;
+  padding: 14px;
   margin: 8px;
   border: 0;
   border-radius: 12px;
   background: #2196f3;
   color: white;
-  font-size: 20px;
+  font-size: 18px;
   cursor: pointer;
 }
 .letters {
@@ -30,13 +33,33 @@ button {
 }
 .letters button {
   background: #ff9800;
-  font-size: 28px;
+  font-size: 26px;
   margin: 0;
 }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.word-card {
+  background: #fff3cd;
+  padding: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.word-picture { font-size: 60px; }
+.word-details {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
 #lesson { margin-top: 25px; }
-#result { font-size: 25px; color: #1769aa; }
+#result { font-size: 24px; color: #1769aa; }
 </style>
 </head>
+
 <body>
 
 <h1>🌟 التعلم حياة 🌟</h1>
@@ -44,16 +67,90 @@ button {
 
 <button onclick="showLetters()">🔤 تعلم الحروف</button>
 <button onclick="showDictionary()">📚 تعلم الكلمات</button>
-<button onclick="alert('قريبًا القراءة والكتابة!')">✏️ القراءة والكتابة</button>
-<button onclick="alert('قريبًا الاختبار!')">⭐ اختبر نفسك</button>
+<button onclick="showReading()">✏️ القراءة والكتابة</button>
+<button onclick="showQuiz()">⭐ اختبر نفسك</button>
 
 <div id="lesson"></div>
 <div id="result"></div>
 
 <script>
+
+const words = {
+  "أسد": {
+    icon: "🦁",
+    meaning: "حيوان مفترس قوي يُسمّى ملك الغابة.",
+    example: "الأسد يعيش في البرية.",
+    synonym: "ليث",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "قمر": {
+    icon: "🌙",
+    meaning: "جرم سماوي نراه في السماء ليلًا.",
+    example: "القمر جميل في الليل.",
+    synonym: "بدر",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "شمس": {
+    icon: "☀️",
+    meaning: "النجم الذي يضيء الأرض ويدفئها.",
+    example: "تشرق الشمس صباحًا.",
+    synonym: "لا يوجد مرادف مباشر",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "كتاب": {
+    icon: "📚",
+    meaning: "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
+    example: "أقرأ كتابًا مفيدًا.",
+    synonym: "مؤلَّف",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "مدرسة": {
+    icon: "🏫",
+    meaning: "مكان نتعلم فيه العلوم والمعارف.",
+    example: "أذهب إلى المدرسة كل يوم.",
+    synonym: "مَعهد",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "قلم": {
+    icon: "✏️",
+    meaning: "أداة نكتب بها.",
+    example: "أكتب بالقلم.",
+    synonym: "يراعة",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "بحر": {
+    icon: "🌊",
+    meaning: "مساحة كبيرة من الماء المالح.",
+    example: "البحر واسع وجميل.",
+    synonym: "يمّ",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "شجرة": {
+    icon: "🌳",
+    meaning: "نبات له جذع وأغصان وأوراق.",
+    example: "الشجرة تعطينا الظل.",
+    synonym: "لا يوجد مرادف مباشر",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "تفاحة": {
+    icon: "🍎",
+    meaning: "فاكهة لذيذة تنمو على الأشجار.",
+    example: "أكلت تفاحة حمراء.",
+    synonym: "لا يوجد مرادف مباشر",
+    opposite: "لا يوجد ضد مباشر"
+  },
+  "طبيب": {
+    icon: "👨‍⚕️",
+    meaning: "شخص يساعد المرضى ويعالجهم.",
+    example: "الطبيب يعالج المرضى.",
+    synonym: "دكتور",
+    opposite: "لا يوجد ضد مباشر"
+  }
+};
+
 function showLetters() {
   const letters = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي";
-  let html = "<h2>حروف اللغة العربية</h2><div class='letters'>";
+  let html = "<h2>🔤 حروف اللغة العربية</h2><div class='letters'>";
 
   for (let letter of letters) {
     html += `<button onclick="sayLetter('${letter}')">${letter}</button>`;
@@ -61,108 +158,99 @@ function showLetters() {
 
   html += "</div>";
   document.getElementById("lesson").innerHTML = html;
+  document.getElementById("result").innerText = "";
 }
+
 function sayLetter(letter) {
-  document.getElementById("result").innerText =
-    "هذا حرف " + letter;
-  let speech = new SpeechSynthesisUtterance("حرف " + letter);
-  speech.lang = "ar-SA";
-  speechSynthesis.speak(speech);
-}
-function showDictionary
-  const words = {
-    "أسد": "حيوان مفترس قوي يُسمّى ملك الغابة."
-    "قمر": "جرم سماوي نراه في السماء ليلًا.",
-    "شمس": "النجم الذي يضيء الأرض ويدفئها.",
-    "كتاب": "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
-    "مدرسة": "مكان نتعلم فيه العلوم والمعارف.",
-    "قلم": "أداة نكتب بها.",
-    "بحر": "مساحة كبيرة من الماء المالح.",
-    "شجرة": "نبات له جذع وأغصان وأوراق.",
-    "تفاحة": "فاكهة لذيذة تنمو على الأشجار.",
-    "طبيب": "شخص يساعد المرضى ويعالجهم."
-  };
-
- let html = `
-<h2>📚 قاموس الكلمات</h2>
-
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;">
-
-${Object.keys(words).map(word => `
-<div onclick="openWord('${word}')"
-style="background:#fff3cd;padding:12px;border-radius:15px;text-align:center;cursor:pointer;">
-
-<div style="font-size:65px;">
-${{
-"أسد":"🦁",
-"قمر":"🌙",
-"شمس":"☀️",
-"كتاب":"📚",
-"مدرسة":"🏫"
-}[word] || "📖"}
-</div>
-
-<b>${word}</b>
-</div>
-`).join("")}
-
-</div>
-
-<div id="wordDetails"></div>
-`;
-
-document.getElementById("lesson").innerHTML = html;
-
-  document.getElementById("lesson").innerHTML = html;
-  searchWord();
+  document.getElementById("result").innerText = "هذا حرف " + letter;
+  speak("حرف " + letter);
 }
 
-function searchWord() {
-  const words = {
-   "أسد": {
-  meaning: "حيوان مفترس قوي",
-  explanation: "الأسد حيوان يعيش في البرية ويُسمى ملك الغابة.",
-  example: "رأيت أسداً في حديقة الحيوانات.",
-  synonym: "ليث",
-  opposite: "لا يوجد ضد مباشر",
-  type: "اسم",
-  tashkeel: "أَسَد"
-},
-    "قمر": "جرم سماوي نراه في السماء ليلًا.",
-    "شمس": "النجم الذي يضيء الأرض ويدفئها.",
-    "كتاب": "مجموعة صفحات نقرأ فيها المعلومات والقصص.",
-    "مدرسة": "مكان نتعلم فيه العلوم والمعارف.",
-    "قلم": "أداة نكتب بها.",
-    "بحر": "مساحة كبيرة من الماء المالح.",
-    "شجرة": "نبات له جذع وأغصان وأوراق.",
-    "تفاحة": "فاكهة لذيذة تنمو على الأشجار.",
-    "طبيب": "شخص يساعد المرضى ويعالجهم."
-  };
+function showDictionary() {
+  let html = "<h2>📚 قاموس الكلمات</h2><div class='cards'>";
 
-  const value = document.getElementById("wordSearch").value.trim();
-  const result = document.getElementById("dictionaryResult");
-
-  if (!value) {
-    result.innerHTML = Object.keys(words).map(word =>
-     `<div>
-<h3>${word}</h3>
-${word === "أسد" ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_Lion.jpg" alt="صورة أسد" style="width:100%;max-width:300px;border-radius:12px;">' : ""}
-<p>المعنى: ${words[word].meaning || words[word]}</p>
-<p>الشرح: ${words[word].explanation || ""}</p>
-<p>مثال: ${words[word].example || ""}</p>
-<p>المرادف: ${words[word].synonym || ""}</p>
-<p>المضاد: ${words[word].opposite || ""}</p>
-<p>نوع الكلمة: ${words[word].type || ""}</p>
-<p>التشكيل: ${words[word].tashkeel || ""}</p>
-</div>`
-    ).join("");
-  } else if (words[value]) {
-    result.innerHTML = `<h3>${value}</h3><p>${words[value]}</p>`;
-  } else {
-    result.innerHTML = "لم نجد الكلمة، جرب كلمة أخرى.";
+  for (let word in words) {
+    html += `
+      <div class="word-card" onclick="openWord('${word}')">
+        <div class="word-picture">${words[word].icon}</div>
+        <b>${word}</b>
+      </div>
+    `;
   }
-}
-</script>
 
+  html += "</div><div id='wordDetails'></div>";
+  document.getElementById("lesson").innerHTML = html;
+  document.getElementById("result").innerText = "";
+}
+
+function openWord(word) {
+  const item = words[word];
+
+  document.getElementById("wordDetails").innerHTML = `
+    <div class="word-details">
+      <div class="word-picture">${item.icon}</div>
+      <h2>${word}</h2>
+      <p><b>المعنى:</b> ${item.meaning}</p>
+      <p><b>مثال:</b> ${item.example}</p>
+      <p><b>المرادف:</b> ${item.synonym}</p>
+      <p><b>المضاد:</b> ${item.opposite}</p>
+      <button onclick="sayWord('${word}')">🔊 استمع للشرح</button>
+    </div>
+  `;
+}
+
+function sayWord(word) {
+  const item = words[word];
+  speak(word + ". المعنى: " + item.meaning + ". مثال: " + item.example);
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("الصوت غير مدعوم في هذا المتصفح.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "ar-SA";
+  window.speechSynthesis.speak(speech);
+}
+
+function showReading() {
+  document.getElementById("lesson").innerHTML = `
+    <h2>✏️ القراءة والكتابة</h2>
+    <p>اكتب كلمة تحبها في المربع:</p>
+    <input id="readingInput" type="text" placeholder="اكتب هنا"
+    style="padding:12px;font-size:20px;width:80%;border-radius:10px;">
+    <button onclick="checkWriting()">تحقق</button>
+    <div id="readingResult"></div>
+  `;
+  document.getElementById("result").innerText = "";
+}
+
+function checkWriting() {
+  const value = document.getElementById("readingInput").value.trim();
+  document.getElementById("readingResult").innerText =
+    value ? "أحسنت! كتبت: " + value : "اكتب كلمة أولًا.";
+}
+
+function showQuiz() {
+  document.getElementById("lesson").innerHTML = `
+    <h2>⭐ اختبر نفسك</h2>
+    <p>أي كلمة تعني حيوانًا مفترسًا قويًا؟</p>
+    <button onclick="quizAnswer(false)">قمر</button>
+    <button onclick="quizAnswer(true)">أسد</button>
+    <button onclick="quizAnswer(false)">كتاب</button>
+    <div id="quizResult"></div>
+  `;
+  document.getElementById("result").innerText = "";
+}
+
+function quizAnswer(correct) {
+  document.getElementById("quizResult").innerText =
+    correct ? "🎉 أحسنت! إجابة صحيحة." : "حاول مرة أخرى!";
+}
+
+</script>
 </body>
 </html>
