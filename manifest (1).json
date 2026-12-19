@@ -1,13 +1,14 @@
 {
-  "background_color": "#d9e2e1",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "./",
   "name": "التعلم حياة",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "التعلم حياة",
-  "start_url": "/https://eyadhashem034-spec.github.io/taallom-hayat/",
-  "theme_color": "rgb(96, 120, 208)",
-  "id": "taallom-hayat",
-  "description": "تطبيق تعليمي ممتع للأطفال لتعلم الحروف والكلمات والألوان والقراءة والكتابة."
+  "description": "تطبيق تعليمي تفاعلي للأطفال لتعلم الحروف العربية والكلمات والألوان والقراءة والكتابة والحركات والأفعال من خلال الألعاب والاختبارات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1769aa",
+  "background_color": "#ffffff"
 }
