@@ -5,481 +5,284 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التعلم حياة</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 15px;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f0f8ff;
-  color: #263238;
-  text-align: center;
-}
-
-header {
-  background: linear-gradient(135deg, #2196f3, #673ab7);
-  color: white;
-  padding: 25px 10px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-size: 34px;
-  margin: 5px;
-}
-
-header p {
-  font-size: 19px;
-}
-
-button {
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 18px;
-  margin: 7px;
-  background: #2196f3;
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-}
-
-.menu button {
-  background: #ff9800;
-}
-
-h2 {
-  color: #1769aa;
-  font-size: 27px;
-}
-
-.letters {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 20px auto;
-  max-width: 700px;
-}
-
-.letters button {
-  background: #ff9800;
-  font-size: 32px;
-  min-height: 65px;
-  margin: 0;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-  max-width: 700px;
-  margin: 20px auto;
-}
-
-.word-card {
-  background: white;
-  border-radius: 18px;
-  padding: 18px 8px;
-  cursor: pointer;
-  box-shadow: 0 3px 9px #00000015;
-  border: 2px solid #e3f2fd;
-}
-
-.word-card b {
-  font-size: 23px;
-  color: #1769aa;
-}
-
-.picture {
-  font-size: 75px;
-  margin: 10px;
-}
-
-.details {
-  background: white;
-  border-radius: 20px;
-  padding: 22px 12px;
-  margin: 20px auto;
-  max-width: 650px;
-  box-shadow: 0 3px 12px #00000015;
-}
-
-.big-letter {
-  font-size: 120px;
-  color: #ff9800;
-  font-weight: bold;
-  margin: 15px;
-}
-
-.detail-text {
-  font-size: 22px;
-  line-height: 1.9;
-}
-
-.example {
-  background: #fff3cd;
-  border-radius: 14px;
-  padding: 14px;
-  margin: 15px 0;
-  font-size: 25px;
-}
-
-.back {
-  background: #607d8b;
-}
-
-#lesson {
-  margin-top: 20px;
-}
-
-input {
-  padding: 14px;
-  font-size: 22px;
-  border: 2px solid #90caf9;
-  border-radius: 12px;
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
-}
-
-#result, #readingResult, #quizResult {
-  font-size: 23px;
-  margin: 15px;
-  color: #1769aa;
-}
-
-footer {
-  margin-top: 35px;
-  color: #607d8b;
-  font-size: 17px;
-}
-
-@media (min-width: 650px) {
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;font-family:Tahoma,Arial;background:#f0f8ff;color:#263238;text-align:center}
+header{background:linear-gradient(135deg,#2196f3,#673ab7);color:white;padding:22px 10px;border-radius:20px}
+h1{font-size:34px;margin:5px}
+h2{color:#1769aa;font-size:27px}
+p{line-height:1.8}
+button{border:0;border-radius:13px;padding:13px 17px;margin:6px;background:#2196f3;color:white;font-size:18px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.menu,.sub-menu{display:flex;flex-wrap:wrap;justify-content:center;margin:15px auto}
+.menu button{background:#ff9800}
+.sub-menu button{background:#00897b}
+.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:700px;margin:20px auto}
+.letters button{font-size:30px;background:#ff9800;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:700px;margin:20px auto}
+.word-card,.details,.lesson-card{background:white;border-radius:18px;padding:18px;margin:15px auto;max-width:700px;box-shadow:0 3px 10px #00000015}
+.word-card{cursor:pointer}
+.word-card b{font-size:23px;color:#1769aa}
+.picture{font-size:75px;margin:10px}
+.big-letter{font-size:120px;color:#ff9800;font-weight:bold;margin:15px}
+.example{background:#fff3cd;padding:15px;border-radius:13px;font-size:26px;margin:15px 0}
+.detail-text{font-size:22px;line-height:2}
+.lesson-card{padding:15px}
+.lesson-card button{background:#00897b}
+.big-word{font-size:36px;color:#1769aa;font-weight:bold;margin:15px}
+.back{background:#607d8b}
+input{padding:14px;font-size:22px;border:2px solid #90caf9;border-radius:12px;width:90%;max-width:400px;text-align:center;margin:8px}
+#result,#readingResult,#quizResult{font-size:23px;margin:15px;color:#1769aa}
+.choice{display:block;width:90%;max-width:350px;margin:10px auto;background:#00897b}
+.score{font-size:27px;color:#e68a00;font-weight:bold}
+footer{margin-top:30px;color:#607d8b}
+@media(min-width:650px){.cards{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🌟 التعلم حياة 🌟</h1>
-  <p>نتعلم ونكتشف ونستمتع كل يوم!</p>
+<h1>🌟 التعلم حياة 🌟</h1>
+<p>نتعلم ونقرأ ونكتب ونستمتع!</p>
 </header>
 
 <div class="menu">
-  <button onclick="showLetters()">🔤 تعلم الحروف</button>
-  <button onclick="showDictionary()">📚 تعلم الكلمات</button>
-  <button onclick="showReading()">✏️ القراءة والكتابة</button>
-  <button onclick="showQuiz()">⭐ اختبر نفسك</button>
+<button onclick="showLetters()">🔤 تعلم الحروف</button>
+<button onclick="showDictionary()">📚 قاموس الكلمات</button>
+<button onclick="showReading()">✏️ القراءة والكتابة</button>
+<button onclick="showQuiz()">⭐ اختبر نفسك</button>
 </div>
 
 <div id="lesson">
-  <div class="details">
-    <div class="picture">📖</div>
-    <h2>أهلاً بك في التعلم حياة</h2>
-    <p class="detail-text">اختر قسماً من الأقسام وابدأ التعلم!</p>
-  </div>
+<div class="details">
+<div class="picture">📖</div>
+<h2>أهلاً بك في التعلم حياة</h2>
+<p class="detail-text">اختر قسماً وابدأ رحلتك التعليمية!</p>
 </div>
-
+</div>
 <div id="result"></div>
-
 <footer>🌈 التعلم حياة - نتعلم كل يوم شيئاً جديداً</footer>
 
 <script>
-
-const letterData = {
-"أ": ["أَسَد", "🦁"],
-"ب": ["بَطَّة", "🦆"],
-"ت": ["تُفَّاحَة", "🍎"],
-"ث": ["ثَعْلَب", "🦊"],
-"ج": ["جَمَل", "🐪"],
-"ح": ["حِصَان", "🐎"],
-"خ": ["خَرُوف", "🐑"],
-"د": ["دُبّ", "🐻"],
-"ذ": ["ذُرَّة", "🌽"],
-"ر": ["رُمَّان", "🍎"],
-"ز": ["زَهْرَة", "🌷"],
-"س": ["سَمَكَة", "🐟"],
-"ش": ["شَمْس", "☀️"],
-"ص": ["صَقْر", "🦅"],
-"ض": ["ضِفْدَع", "🐸"],
-"ط": ["طَائِر", "🐦"],
-"ظ": ["ظَرْف", "✉️"],
-"ع": ["عِنَب", "🍇"],
-"غ": ["غَزَال", "🦌"],
-"ف": ["فِيل", "🐘"],
-"ق": ["قَمَر", "🌙"],
-"ك": ["كِتَاب", "📚"],
-"ل": ["لَيْمُون", "🍋"],
-"م": ["مَوْز", "🍌"],
-"ن": ["نَجْمَة", "⭐"],
-"ه": ["هِرَّة", "🐱"],
-"و": ["وَرْدَة", "🌹"],
-"ي": ["يَد", "✋"]
+const letterData={
+"أ":["أَسَد","🦁"],"ب":["بَطَّة","🦆"],"ت":["تُفَّاحَة","🍎"],
+"ث":["ثَعْلَب","🦊"],"ج":["جَمَل","🐪"],"ح":["حِصَان","🐎"],
+"خ":["خَرُوف","🐑"],"د":["دُبّ","🐻"],"ذ":["ذُرَّة","🌽"],
+"ر":["رُمَّان","🍎"],"ز":["زَهْرَة","🌷"],"س":["سَمَكَة","🐟"],
+"ش":["شَمْس","☀️"],"ص":["صَقْر","🦅"],"ض":["ضِفْدَع","🐸"],
+"ط":["طَائِر","🐦"],"ظ":["ظَرْف","✉️"],"ع":["عِنَب","🍇"],
+"غ":["غَزَال","🦌"],"ف":["فِيل","🐘"],"ق":["قَمَر","🌙"],
+"ك":["كِتَاب","📚"],"ل":["لَيْمُون","🍋"],"م":["مَوْز","🍌"],
+"ن":["نَجْمَة","⭐"],"ه":["هِرَّة","🐱"],"و":["وَرْدَة","🌹"],
+"ي":["يَد","✋"]
 };
 
-const words = {
-"أسد": {
- icon:"🦁",
- spelling:"أَسَد",
- meaning:"حيوان قوي يعيش في البرية، ويُعرف بملك الغابة.",
- example:"الأسد يعيش في الغابة.",
- synonym:"ليث",
- opposite:"لا يوجد مضاد مباشر."
-},
-"قمر": {
- icon:"🌙",
- spelling:"قَمَر",
- meaning:"جرم سماوي نراه في السماء، خاصة في الليل.",
- example:"القمر ينير السماء ليلاً.",
- synonym:"بدر",
- opposite:"لا يوجد مضاد مباشر."
-},
-"شمس": {
- icon:"☀️",
- spelling:"شَمْس",
- meaning:"النجم الذي يضيء الأرض ويدفئها.",
- example:"تشرق الشمس في الصباح.",
- synonym:"لا يوجد مرادف مباشر.",
- opposite:"لا يوجد مضاد مباشر."
-},
-"كتاب": {
- icon:"📚",
- spelling:"كِتَاب",
- meaning:"مجموعة من الصفحات نقرأ فيها القصص والمعلومات.",
- example:"أقرأ كتاباً مفيداً.",
- synonym:"مؤلَّف",
- opposite:"لا يوجد مضاد مباشر."
-},
-"مدرسة": {
- icon:"🏫",
- spelling:"مَدْرَسَة",
- meaning:"مكان نتعلم فيه القراءة والكتابة والعلوم.",
- example:"أذهب إلى المدرسة كل يوم.",
- synonym:"معهد",
- opposite:"لا يوجد مضاد مباشر."
-},
-"قلم": {
- icon:"✏️",
- spelling:"قَلَم",
- meaning:"أداة نستخدمها في الكتابة والرسم.",
- example:"أكتب بالقلم.",
- synonym:"يراعة",
- opposite:"لا يوجد مضاد مباشر."
-},
-"بحر": {
- icon:"🌊",
- spelling:"بَحْر",
- meaning:"مساحة واسعة من الماء المالح.",
- example:"البحر واسع وجميل.",
- synonym:"يمّ",
- opposite:"لا يوجد مضاد مباشر."
-},
-"شجرة": {
- icon:"🌳",
- spelling:"شَجَرَة",
- meaning:"نبات له جذع وأغصان وأوراق.",
- example:"الشجرة تعطينا الظل.",
- synonym:"لا يوجد مرادف مباشر.",
- opposite:"لا يوجد مضاد مباشر."
-},
-"تفاحة": {
- icon:"🍎",
- spelling:"تُفَّاحَة",
- meaning:"فاكهة لذيذة تنمو على أشجار التفاح.",
- example:"أكلت تفاحة حمراء.",
- synonym:"لا يوجد مرادف مباشر.",
- opposite:"لا يوجد مضاد مباشر."
-},
-"طبيب": {
- icon:"👨‍⚕️",
- spelling:"طَبِيب",
- meaning:"شخص يساعد المرضى ويقدم لهم العلاج.",
- example:"الطبيب يعالج المرضى.",
- synonym:"دكتور",
- opposite:"لا يوجد مضاد مباشر."
-}
+const words={
+"أسد":{icon:"🦁",spelling:"أَسَد",meaning:"حيوان قوي يعيش في البرية ويُعرف بملك الغابة.",example:"الْأَسَدُ يَعِيشُ فِي الْبَرِّيَّةِ.",synonym:"لَيْث",opposite:"لا يوجد مضاد مباشر."},
+"قمر":{icon:"🌙",spelling:"قَمَر",meaning:"جرم سماوي نراه في السماء ليلاً.",example:"الْقَمَرُ جَمِيلٌ.",synonym:"بَدْر",opposite:"لا يوجد مضاد مباشر."},
+"شمس":{icon:"☀️",spelling:"شَمْس",meaning:"النجم الذي يضيء الأرض ويدفئها.",example:"تُشْرِقُ الشَّمْسُ صَبَاحًا.",synonym:"لا يوجد مرادف مباشر.",opposite:"لا يوجد مضاد مباشر."},
+"كتاب":{icon:"📚",spelling:"كِتَاب",meaning:"مجموعة صفحات نقرأ فيها القصص والمعلومات.",example:"أَقْرَأُ كِتَابًا مُفِيدًا.",synonym:"مُؤَلَّف",opposite:"لا يوجد مضاد مباشر."},
+"مدرسة":{icon:"🏫",spelling:"مَدْرَسَة",meaning:"مكان نتعلم فيه القراءة والكتابة والعلوم.",example:"أَذْهَبُ إِلَى الْمَدْرَسَةِ.",synonym:"مَعْهَد",opposite:"لا يوجد مضاد مباشر."},
+"قلم":{icon:"✏️",spelling:"قَلَم",meaning:"أداة نستخدمها في الكتابة والرسم.",example:"أَكْتُبُ بِالْقَلَمِ.",synonym:"يَرَاعَة",opposite:"لا يوجد مضاد مباشر."},
+"بحر":{icon:"🌊",spelling:"بَحْر",meaning:"مساحة واسعة من الماء المالح.",example:"الْبَحْرُ وَاسِعٌ.",synonym:"يَمّ",opposite:"لا يوجد مضاد مباشر."},
+"شجرة":{icon:"🌳",spelling:"شَجَرَة",meaning:"نبات له جذع وأغصان وأوراق.",example:"الشَّجَرَةُ تُعْطِينَا الظِّلَّ.",synonym:"لا يوجد مرادف مباشر.",opposite:"لا يوجد مضاد مباشر."},
+"تفاحة":{icon:"🍎",spelling:"تُفَّاحَة",meaning:"فاكهة لذيذة تنمو على أشجار التفاح.",example:"أَكَلْتُ تُفَّاحَةً حَمْرَاءَ.",synonym:"لا يوجد مرادف مباشر.",opposite:"لا يوجد مضاد مباشر."},
+"طبيب":{icon:"👨‍⚕️",spelling:"طَبِيب",meaning:"شخص يساعد المرضى ويقدم لهم العلاج.",example:"الطَّبِيبُ يُعَالِجُ الْمَرْضَى.",synonym:"دُكْتُور",opposite:"لا يوجد مضاد مباشر."}
 };
 
-function showLetters() {
-  let html = "<h2>🔤 حروف اللغة العربية</h2>";
-  html += "<p class='detail-text'>اضغط على أي حرف لتتعلم عنه.</p>";
-  html += "<div class='letters'>";
-
-  for (let letter in letterData) {
-    html += `<button onclick="openLetter('${letter}')">${letter}</button>`;
-  }
-
-  html += "</div>";
-  document.getElementById("lesson").innerHTML = html;
-  document.getElementById("result").innerText = "";
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("الصوت غير مدعوم في هذا المتصفح.");return;}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="ar-SA";u.rate=.85;
+ const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith("ar"));
+ if(v)u.voice=v;
+ speechSynthesis.speak(u);
 }
 
-function openLetter(letter) {
-  const data = letterData[letter];
-
-  document.getElementById("lesson").innerHTML = `
-    <div class="details">
-      <h2>هيا نتعلم حرف</h2>
-      <div class="big-letter">${letter}</div>
-      <h2>هذا هو حرف ${letter}</h2>
-      <div class="picture">${data[1]}</div>
-      <div class="example">
-        <b>مثال على الحرف:</b><br>
-        ${data[0]}
-      </div>
-      <p class="detail-text">استمع إلى نطق الحرف والكلمة.</p>
-      <button onclick="speak('حرف ${letter}. ${data[0]}')">🔊 استمع</button>
-      <button class="back" onclick="showLetters()">↩️ رجوع للحروف</button>
-    </div>
-  `;
-
-  document.getElementById("result").innerText = "";
+function tone(success){
+ if(!("AudioContext" in window)&&!("webkitAudioContext" in window))return;
+ try{
+ const AC=window.AudioContext||window.webkitAudioContext;
+ const ctx=new AC();
+ const notes=success?[523,659,784]:[260,210];
+ notes.forEach((n,i)=>{
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.frequency.value=n;osc.type="sine";
+ gain.gain.setValueAtTime(.001,ctx.currentTime+i*.17);
+ gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.17+.03);
+ gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.17+.15);
+ osc.start(ctx.currentTime+i*.17);osc.stop(ctx.currentTime+i*.17+.16);
+ });
+ setTimeout(()=>ctx.close(),1000);
+ }catch(e){}
 }
 
-function showDictionary() {
-  let html = "<h2>📚 قاموس الكلمات</h2>";
-  html += "<p class='detail-text'>اضغط على الكلمة لتعرف معناها ومثالها.</p>";
-  html += "<div class='cards'>";
-
-  for (let word in words) {
-    html += `
-      <div class="word-card" onclick="openWord('${word}')">
-        <div class="picture">${words[word].icon}</div>
-        <b>${words[word].spelling}</b>
-      </div>
-    `;
-  }
-
-  html += "</div>";
-  document.getElementById("lesson").innerHTML = html;
-  document.getElementById("result").innerText = "";
+function showLetters(){
+ let h="<h2>🔤 حروف اللغة العربية</h2><p>اضغط على الحرف لتتعلم عنه.</p><div class='letters'>";
+ for(let l in letterData)h+=`<button onclick="openLetter('${l}')">${l}</button>`;
+ h+="</div>";lesson.innerHTML=h;result.innerText="";
 }
 
-function openWord(word) {
-  const item = words[word];
-
-  document.getElementById("lesson").innerHTML = `
-    <div class="details">
-      <div class="picture">${item.icon}</div>
-      <h2>${item.spelling}</h2>
-      <div class="detail-text">
-        <p><b>المعنى:</b><br>${item.meaning}</p>
-        <div class="example">
-          <b>مثال:</b><br>${item.example}
-        </div>
-        <p><b>المرادف:</b> ${item.synonym}</p>
-        <p><b>المضاد:</b> ${item.opposite}</p>
-      </div>
-      <button onclick="sayWord('${word}')">🔊 استمع للكلمة والشرح</button>
-      <button class="back" onclick="showDictionary()">↩️ رجوع للقاموس</button>
-    </div>
-  `;
-
-  document.getElementById("result").innerText = "";
+function openLetter(l){
+ let d=letterData[l];
+ lesson.innerHTML=`<div class="details"><h2>هيا نتعلم حرف</h2><div class="big-letter">${l}</div><div class="picture">${d[1]}</div><div class="example">مثال: ${d[0]}</div><button onclick="speak('حرف ${l}. ${d[0]}')">🔊 استمع</button><button class="back" onclick="showLetters()">↩️ رجوع للحروف</button></div>`;
 }
 
-function sayWord(word) {
-  const item = words[word];
-  speak(item.spelling + ". المعنى: " + item.meaning + ". مثال: " + item.example);
+function showDictionary(){
+ let h="<h2>📚 قاموس الكلمات</h2><p>اضغط على الكلمة لمعرفة معناها.</p><div class='cards'>";
+ for(let w in words)h+=`<div class="word-card" onclick="openWord('${w}')"><div class="picture">${words[w].icon}</div><b>${words[w].spelling}</b></div>`;
+ h+="</div>";lesson.innerHTML=h;result.innerText="";
 }
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) {
-    alert("الصوت غير مدعوم في هذا المتصفح.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "ar-SA";
-  speech.rate = 0.85;
-
-  const voices = window.speechSynthesis.getVoices();
-  const arabicVoice = voices.find(v => v.lang.startsWith("ar"));
-
-  if (arabicVoice) {
-    speech.voice = arabicVoice;
-  }
-
-  window.speechSynthesis.speak(speech);
+function openWord(w){
+ let d=words[w];
+ lesson.innerHTML=`<div class="details"><div class="picture">${d.icon}</div><h2>${d.spelling}</h2><div class="detail-text"><p><b>المعنى:</b><br>${d.meaning}</p><div class="example"><b>مثال:</b><br>${d.example}</div><p><b>المرادف:</b> ${d.synonym}</p><p><b>المضاد:</b> ${d.opposite}</p></div><button onclick="speak('${d.spelling}. ${d.meaning}. مثال: ${d.example}')">🔊 استمع للشرح</button><button class="back" onclick="showDictionary()">↩️ رجوع للقاموس</button></div>`;
 }
 
-function showReading() {
-  document.getElementById("lesson").innerHTML = `
-    <div class="details">
-      <h2>✏️ القراءة والكتابة</h2>
-      <p class="detail-text">اكتب كلمة تحبها في المربع:</p>
-      <input id="readingInput" type="text" placeholder="اكتب كلمة هنا">
-      <br>
-      <button onclick="checkWriting()">تحقق من الكلمة</button>
-      <button onclick="readMyWord()">🔊 استمع لكلمتي</button>
-      <div id="readingResult"></div>
-    </div>
-  `;
+const movements=[
+{name:"الفَتْحَة",mark:"َ",sound:"أَ",ex:"شَرِبَ – كَتَبَ – فَتَحَ",explain:"توضع الفتحة فوق الحرف، وتجعله يُنطق بصوت (أَ).",voice:"فتحة. أَ. شَرِبَ. كَتَبَ. فَتَحَ."},
+{name:"الضَّمَّة",mark:"ُ",sound:"أُ",ex:"كُتُب – رُسُل – دُبّ",explain:"توضع الضمة فوق الحرف، وتجعله يُنطق بصوت (أُ).",voice:"ضمة. أُ. كُتُب. رُسُل. دُبّ."},
+{name:"الكَسْرَة",mark:"ِ",sound:"إِ",ex:"كِتَاب – بِنت – فِيل",explain:"توضع الكسرة تحت الحرف، وتجعله يُنطق بصوت (إِ).",voice:"كسرة. إِ. كِتَاب. بِنت. فِيل."},
+{name:"السُّكُون",mark:"ْ",sound:"حرف ساكن",ex:"شَمْس – بَحْر – يَكْتُبْ",explain:"السكون يعني أن الحرف لا يحمل فتحة أو ضمة أو كسرة، ونصل نطقه بالحرف الذي قبله.",voice:"السكون. شَمْس. بَحْر. يَكْتُبْ."},
+{name:"الشَّدَّة",mark:"ّ",sound:"حرف مشدد",ex:"قِطَّة – مُعَلِّم – سُلَّم",explain:"الشدة تعني أن الحرف مكرر في النطق: الأول ساكن والثاني متحرك.",voice:"الشدة. قِطَّة. مُعَلِّم. سُلَّم."},
+{name:"التَّنْوِين",mark:"ً ٌ ٍ",sound:"أَنْ – أُنْ – إِنْ",ex:"كِتَابًا – كِتَابٌ – كِتَابٍ",explain:"التنوين نون ساكنة تُنطق في آخر الاسم ولا تُكتب حرف نون.",voice:"التنوين. كتابًا. كتابٌ. كتابٍ."},
+{name:"الْمُدُود",mark:"ا و ي",sound:"آ – أُو – إِي",ex:"بَاب – نُور – فِيل",explain:"المد بالألف بعد الفتحة، وبالواو بعد الضمة، وبالياء بعد الكسرة.",voice:"المدود. باب. نور. فيل."}
+];
 
-  document.getElementById("result").innerText = "";
+function showReading(){
+ lesson.innerHTML=`<h2>✏️ القراءة والكتابة</h2><div class="sub-menu"><button onclick="showMovements()">الحركات والتشكيل</button><button onclick="showVerbs()">الأفعال</button><button onclick="showWordPractice()">تكوين الكلمات</button><button onclick="showWriting()">تدريب الكتابة</button><button onclick="showListening()">اسمع واكتب</button></div><div class="details"><div class="picture">📖✏️</div><p class="detail-text">اختر التدريب الذي تريد أن تتعلمه.</p></div>`;
+ result.innerText="";
 }
 
-function checkWriting() {
-  const value = document.getElementById("readingInput").value.trim();
-
-  document.getElementById("readingResult").innerText =
-    value ? "👏 أحسنت! كتبت: " + value : "اكتب كلمة أولاً.";
+function showMovements(){
+ let h="<h2>🔤 الحركات والتشكيل</h2><p>اختر حركة لتتعلم اسمها وصوتها وأمثلتها.</p>";
+ movements.forEach((m,i)=>h+=`<button onclick="movementDetail(${i})">${m.name}</button>`);
+ lesson.innerHTML=h;
 }
 
-function readMyWord() {
-  const value = document.getElementById("readingInput").value.trim();
-
-  if (!value) {
-    document.getElementById("readingResult").innerText = "اكتب كلمة أولاً.";
-    return;
-  }
-
-  speak(value);
+function movementDetail(i){
+ let m=movements[i];
+ lesson.innerHTML=`<div class="details"><h2>${m.name}</h2><div class="big-letter">${m.mark}</div><div class="example">${m.sound}</div><p class="detail-text">${m.explain}</p><div class="example">${m.ex}</div><button onclick="speak('${m.voice}')">🔊 استمع للشرح</button><button class="back" onclick="showMovements()">↩️ رجوع للحركات</button></div>`;
 }
 
-function showQuiz() {
-  document.getElementById("lesson").innerHTML = `
-    <div class="details">
-      <h2>⭐ اختبر نفسك</h2>
-      <p class="detail-text">أي كلمة تعني حيواناً قوياً يُسمى ملك الغابة؟</p>
-      <button onclick="quizAnswer(false)">قمر 🌙</button>
-      <button onclick="quizAnswer(true)">أسد 🦁</button>
-      <button onclick="quizAnswer(false)">كتاب 📚</button>
-      <div id="quizResult"></div>
-    </div>
-  `;
+const verbs=[
+["شَرِبَ","يَشْرَبُ","اِشْرَبْ","شَرِبَ الطِّفْلُ الْمَاءَ."],
+["كَتَبَ","يَكْتُبُ","اُكْتُبْ","كَتَبَ التِّلْمِيذُ الدَّرْسَ."],
+["أَكَلَ","يَأْكُلُ","كُلْ","أَكَلَ الْوَلَدُ التُّفَّاحَةَ."],
+["لَعِبَ","يَلْعَبُ","اِلْعَبْ","لَعِبَ الطِّفْلُ بِالْكُرَةِ."],
+["فَتَحَ","يَفْتَحُ","اِفْتَحْ","فَتَحَ الْوَلَدُ الْبَابَ."]
+];
 
-  document.getElementById("result").innerText = "";
+function showVerbs(){
+ let h="<h2>📘 الأفعال بالتشكيل</h2><p>نتعلم الفعل في الماضي والمضارع والأمر.</p>";
+ verbs.forEach((v,i)=>h+=`<div class="lesson-card"><div class="big-word">${v[0]}</div><p class="detail-text">الماضي: ${v[0]}<br>المضارع: ${v[1]}<br>الأمر: ${v[2]}</p><div class="example">${v[3]}</div><button onclick="speak('الماضي ${v[0]}. المضارع ${v[1]}. الأمر ${v[2]}. مثال ${v[3]}')">🔊 استمع</button></div>`);
+ h+='<button class="back" onclick="showReading()">↩️ رجوع</button>';
+ lesson.innerHTML=h;
 }
 
-function quizAnswer(correct) {
-  document.getElementById("quizResult").innerText =
-    correct ? "🎉 أحسنت! إجابة صحيحة." : "حاول مرة أخرى، أنت تستطيع!";
+const practiceWords=[
+{word:"أَسَد",letters:["د","أ","س"],icon:"🦁"},
+{word:"قَمَر",letters:["ر","ق","م"],icon:"🌙"},
+{word:"كَتَبَ",letters:["ب","ك","ت"],icon:"✏️"},
+{word:"سَمَكَة",letters:["ة","م","س","ك"],icon:"🐟"}
+];
+let selectedLetters=[];
+
+function showWordPractice(){
+ selectedLetters=[];
+ let h="<h2>🧩 كوِّن الكلمة</h2><p>اختر الحروف بالترتيب الصحيح.</p><div id='practiceArea'></div>";
+ lesson.innerHTML=h;nextPractice(0);
+}
+
+function nextPractice(i){
+ if(i>=practiceWords.length){
+ lesson.innerHTML="<div class='details'><h2>🎉 أحسنت!</h2><p>أنهيت تدريب تكوين الكلمات.</p><button onclick='showReading()'>رجوع</button></div>";return;
+ }
+ selectedLetters=[];
+ const p=practiceWords[i];
+ document.getElementById("practiceArea").innerHTML=`<div class="picture">${p.icon}</div><p>رتب الحروف لتكوين الكلمة.</p><div class="big-word" id="builtWord">ــــــ</div><div>${p.letters.map((l,j)=>`<button onclick="addLetter('${l}',${i})">${l}</button>`).join("")}</div><button class="back" onclick="resetPractice(${i})">إعادة المحاولة</button><div id="practiceFeedback"></div>`;
+}
+
+function addLetter(l,i){
+ selectedLetters.push(l);
+ document.getElementById("builtWord").innerText=selectedLetters.join("");
+ if(selectedLetters.length===practiceWords[i].letters.length){
+ const answer=practiceWords[i].word.replace(/[ًٌٍَُِّْٰ]/g,"");
+ const typed=selectedLetters.join("").replace(/[ًٌٍَُِّْٰ]/g,"");
+ const ok=typed===answer;
+ tone(ok);
+ document.getElementById("practiceFeedback").innerText=ok?"أحسنت! إجابة صحيحة 🎉":"حاول مرة أخرى.";
+ if(ok)setTimeout(()=>nextPractice(i+1),1200);
+ }
+}
+
+function resetPractice(i){nextPractice(i);}
+
+function showWriting(){
+ lesson.innerHTML=`<div class="details"><h2>✍️ تدريب الكتابة</h2><p>اكتب الكلمة كما تراها بالتشكيل.</p><div class="big-word">شَرِبَ</div><input id="writeInput" placeholder="اكتب الكلمة هنا"><br><button onclick="checkWriting()">تحقق من إجابتي</button><div id="readingResult"></div><button onclick="speak('شَرِبَ')">🔊 استمع للكلمة</button></div>`;
+}
+
+function checkWriting(){
+ const val=document.getElementById("writeInput").value.trim();
+ const ok=val==="شَرِبَ"||val==="شرب";
+ tone(ok);
+ document.getElementById("readingResult").innerText=ok?"🎉 أحسنت! إجابة صحيحة.":"حاول مرة أخرى. الكلمة هي شَرِبَ.";
+}
+
+function showListening(){
+ lesson.innerHTML=`<div class="details"><h2>👂 اسمع واكتب</h2><p>استمع إلى الكلمة ثم اكتبها.</p><button onclick="speak('شَرِبَ')">🔊 استمع للكلمة</button><input id="listenInput" placeholder="اكتب ما سمعت"><br><button onclick="checkListening()">تحقق</button><div id="listenResult"></div></div>`;
+}
+
+function checkListening(){
+ const val=document.getElementById("listenInput").value.trim();
+ const ok=val==="شَرِبَ"||val==="شرب";
+ tone(ok);
+ document.getElementById("listenResult").innerText=ok?"أحسنت! كتبت الكلمة الصحيحة 🎉":"حاول مرة أخرى. استمع جيداً.";
+}
+
+const questions=[
+{q:"ما الحرف الأول في كلمة أَسَد؟",a:["أ","ب","ت"],c:0},
+{q:"أي كلمة تعني حيواناً قوياً؟",a:["قمر","أسد","كتاب"],c:1},
+{q:"ما صوت الفتحة؟",a:["أَ","أُ","إِ"],c:0},
+{q:"أي كلمة بها ضمة؟",a:["كِتاب","كُتُب","شَمْس"],c:1},
+{q:"ما الفعل الماضي؟",a:["يَشْرَبُ","اِشْرَبْ","شَرِبَ"],c:2},
+{q:"ما الفعل المضارع؟",a:["يَكْتُبُ","كَتَبَ","اُكْتُبْ"],c:0},
+{q:"أي كلمة بها كسرة؟",a:["بَاب","فِيل","نُور"],c:1},
+{q:"ما علامة السكون؟",a:["َ","ُ","ْ"],c:2},
+{q:"أي كلمة بها شدة؟",a:["قِطَّة","قَمَر","كِتَاب"],c:0},
+{q:"ما الفعل الأمر من شَرِبَ؟",a:["شَرِبَ","يَشْرَبُ","اِشْرَبْ"],c:2}
+];
+
+let quizIndex=0,quizScore=0,quizList=[];
+
+function showQuiz(){
+ quizList=[...questions].sort(()=>Math.random()-.5);
+ quizIndex=0;quizScore=0;
+ showQuestion();
+}
+
+function showQuestion(){
+ if(quizIndex>=quizList.length){
+ const passed=quizScore>=7;
+ if(passed)tone(true);else tone(false);
+ lesson.innerHTML=`<div class="details"><h2>${passed?"🏆 أحسنت! نجحت في الاختبار":"🌟 حاول مرة أخرى"}</h2><div class="score">درجتك ${quizScore} من 10</div><p class="detail-text">${passed?"أداء رائع! واصل التعلم.":"لا تستسلم، يمكنك المحاولة من جديد."}</p><button onclick="showQuiz()">🔄 اختبار جديد</button><button class="back" onclick="showReading()">رجوع للدروس</button></div>`;
+ return;
+ }
+ const q=quizList[quizIndex];
+ lesson.innerHTML=`<div class="details"><h2>⭐ اختبر نفسك</h2><p>السؤال ${quizIndex+1} من 10</p><div class="example">${q.q}</div>${q.a.map((a,i)=>`<button class="choice" onclick="answerQuiz(${i})">${a}</button>`).join("")}<p id="quizResult"></p><p>النتيجة الحالية: ${quizScore}</p></div>`;
+}
+
+function answerQuiz(i){
+ const q=quizList[quizIndex];
+ const correct=i===q.c;
+ if(correct){quizScore++;tone(true);document.getElementById("quizResult").innerText="🎉 أحسنت! إجابة صحيحة.";}
+ else{tone(false);document.getElementById("quizResult").innerText="حاول مرة أخرى في السؤال القادم.";}
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+ setTimeout(()=>{quizIndex++;showQuestion();},1100);
 }
 
 </script>
-
 </body>
 </html>
